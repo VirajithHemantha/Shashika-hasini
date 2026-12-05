@@ -42,12 +42,10 @@ export const Admin: React.FC = () => {
     : baseUrl;
 
   const getInviteText = (type: string) => {
-    if (type === 'wedding') return 'wedding ceremony';
-    if (type === 'homecoming') return 'homecoming celebration';
-    return 'wedding and homecoming';
+    return 'engagement';
   };
 
-  const generatedMessage = guestName.trim() ? `${getGreeting(prefix, guestName)} ❤️\n\nWith joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.\n\nPlease view our ${getInviteText(inviteType)} invitation and all the event details through the link below 🌐:\n\n${generatedLink}\n\nYour presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.\n\nWith love,\n❤️ Nethmi & Ravindu` : '';
+  const generatedMessage = guestName.trim() ? `${getGreeting(prefix, guestName)} ❤️\n\nWith joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.\n\nPlease view our ${getInviteText(inviteType)} invitation and all the event details through the link below 🌐:\n\n${generatedLink}\n\nYour presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.\n\nWith love,\n❤️ Shashika & Hasini` : '';
 
   const handleCopyLink = async () => {
     if (!guestName.trim()) return;
@@ -74,7 +72,7 @@ export const Admin: React.FC = () => {
   return (
     <div className="min-h-screen bg-brand-ivory text-stone-800 p-6 md:p-12 font-sans flex items-center justify-center">
       <div className="max-w-2xl w-full bg-white rounded-3xl shadow-xl p-8 border border-[#D4AF37]/30">
-        <h1 className="text-3xl font-serif text-center mb-8 text-stone-800">Wedding Invitation Link Generator</h1>
+        <h1 className="text-3xl font-serif text-center mb-8 text-stone-800">Engagement Invitation Link Generator</h1>
 
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
