@@ -5,6 +5,7 @@ import { addDoc, collection, limit, onSnapshot, query, serverTimestamp, Timestam
 import { db } from '../firebase';
 import { submitToGoogleSheet } from '../googleSheets';
 import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
+import { useLang } from '../i18n';
 
 // The Firestore project may be shared with other invitation sites, so every wish
 // is tagged and only this couple's wishes are shown.
@@ -18,12 +19,13 @@ interface Wish {
 }
 
 const fieldClass =
-  'w-full bg-white/80 text-[#3f4d38] border border-[#c9a96e]/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-[#c9a96e]/40 focus:border-[#5e6f52] outline-none transition-all placeholder:text-[#4a5842]/40';
+  'w-full bg-ivory/80 text-ink border border-gold/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-gold/40 focus:border-sage outline-none transition-all placeholder:text-ink/40';
 
-const formatDate = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const formatDate = (d: Date, locale: string) =>
+  d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 
 export const Wishes: React.FC = () => {
+  const { t } = useLang();
   const [wishes, setWishes] = useState<Wish[]>([]);
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
@@ -61,7 +63,7 @@ export const Wishes: React.FC = () => {
     const n = name.trim();
     const m = message.trim();
     if (!n || !m) {
-      setError('Please add your name and a wish');
+      setError(t.errWish);
       return;
     }
     setIsSubmitting(true);
@@ -83,7 +85,7 @@ export const Wishes: React.FC = () => {
       setTimeout(() => setSent(false), 4000);
     } catch (err) {
       console.error(err);
-      setError('Could not send your wish. Please try again.');
+      setError(t.errWishSend);
     } finally {
       setIsSubmitting(false);
     }
@@ -95,16 +97,16 @@ export const Wishes: React.FC = () => {
     <section
       id="wishes"
       aria-label="Wishes"
-      className="w-full pt-36 pb-44 sm:pt-44 sm:pb-56 md:pt-52 md:pb-64 relative overflow-hidden bg-[#f3eddf]"
-      style={{ backgroundImage: `url('/sky/hero-clouds.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+      className="w-full pt-36 pb-44 sm:pt-44 sm:pb-56 md:pt-52 md:pb-64 relative overflow-hidden bg-ivory"
+      style={{ backgroundImage: `url('/palette/hero-clouds.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.7)_0%,rgba(255,255,255,0.2)_60%,transparent_85%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(245,240,229,0.7)_0%,rgba(245,240,229,0.2)_60%,transparent_85%)]" />
 
       {/* Hanging garland (top) & flower meadow (bottom) framing the wall of wishes */}
       <motion.div
         className="absolute top-0 inset-x-0 h-40 sm:h-56 md:h-64 pointer-events-none"
         style={{
-          backgroundImage: "url('/sky/hero-garland.jpg')",
+          backgroundImage: "url('/palette/bow-meadow-strip-top.webp')",
           backgroundRepeat: 'repeat-x',
           backgroundSize: 'auto 100%',
           backgroundPosition: 'center top',
@@ -120,7 +122,7 @@ export const Wishes: React.FC = () => {
       <motion.div
         className="absolute bottom-0 inset-x-0 h-40 sm:h-56 md:h-64 pointer-events-none"
         style={{
-          backgroundImage: "url('/sky/hero-meadow-strip.jpg')",
+          backgroundImage: "url('/palette/bow-meadow-strip.webp')",
           backgroundRepeat: 'repeat-x',
           backgroundSize: 'auto 100%',
           backgroundPosition: 'center bottom',
@@ -144,10 +146,10 @@ export const Wishes: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <SkyHeading className="text-6xl md:text-8xl">Wishes</SkyHeading>
-          <SkyOrnament label="For the happy couple" className="mt-2 [&>div]:w-8 sm:[&>div]:w-16 md:[&>div]:w-24" />
+          <SkyHeading className="text-6xl md:text-8xl">{t.wishes}</SkyHeading>
+          <SkyOrnament label={t.forCouple} className="mt-2 [&>div]:w-8 sm:[&>div]:w-16 md:[&>div]:w-24" />
           <p className="text-sm md:text-base text-ink font-serif italic mt-6 max-w-xl px-2 leading-relaxed">
-            Leave a blessing, a memory or a few kind words for Shashika &amp; Hasini as they begin their forever.
+            {t.wishesIntro}
           </p>
         </motion.div>
 
@@ -160,10 +162,10 @@ export const Wishes: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.15 }}
         >
           <form onSubmit={handleSubmit} className="relative glass-sky rounded-[32px] p-6 sm:p-10 space-y-5">
-            <div className="absolute inset-3 border border-[#c9a96e]/25 rounded-[24px] pointer-events-none" />
+            <div className="absolute inset-3 border border-gold/25 rounded-[24px] pointer-events-none" />
             <input
               type="text"
-              placeholder="Your name"
+              placeholder={t.yourName}
               maxLength={99}
               className={`${fieldClass} relative`}
               value={name}
@@ -172,7 +174,7 @@ export const Wishes: React.FC = () => {
             />
             <div className="relative">
               <textarea
-                placeholder="Write your wish..."
+                placeholder={t.writeWish}
                 rows={4}
                 maxLength={500}
                 className={`${fieldClass} resize-none`}
@@ -180,9 +182,9 @@ export const Wishes: React.FC = () => {
                 onChange={(e) => setMessage(e.target.value)}
                 disabled={isSubmitting}
               />
-              <span className="absolute bottom-3 right-4 text-[10px] text-[#4a5842]/50">{message.length}/500</span>
+              <span className="absolute bottom-3 right-4 text-[10px] text-ink/50">{message.length}/500</span>
             </div>
-            {error && <p className="relative text-red-600 text-sm text-center">{error}</p>}
+            {error && <p className="relative text-ink font-semibold text-sm text-center">{error}</p>}
             <button
               type="submit"
               disabled={isSubmitting}
@@ -191,11 +193,11 @@ export const Wishes: React.FC = () => {
               <AnimatePresence mode="wait" initial={false}>
                 {sent ? (
                   <motion.span key="sent" className="flex items-center gap-2" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-                    <Heart className="w-4 h-4 fill-white" /> Wish sent with love
+                    <Heart className="w-4 h-4 fill-ivory" /> {t.wishSent}
                   </motion.span>
                 ) : (
                   <motion.span key="send" className="flex items-center gap-2" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-                    <Send className="w-4 h-4" /> {isSubmitting ? 'Sending...' : 'Send Wish'}
+                    <Send className="w-4 h-4" /> {isSubmitting ? t.sending : t.sendWish}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -205,7 +207,7 @@ export const Wishes: React.FC = () => {
 
         {/* Wall of wishes */}
         {wishes.length === 0 ? (
-          <p className="text-center font-serif italic text-ink/70">Be the first to leave a wish ✨</p>
+          <p className="text-center font-serif italic text-ink/70">{t.firstWish}</p>
         ) : (
           <>
             <div className="max-w-5xl mx-auto columns-1 sm:columns-2 lg:columns-3 gap-5 [column-fill:_balance]">
@@ -219,7 +221,7 @@ export const Wishes: React.FC = () => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.05 }}
                   >
-                    <Quote className="absolute top-4 right-4 w-8 h-8 text-[#c9a96e]/20" />
+                    <Quote className="absolute top-4 right-4 w-8 h-8 text-gold/20" />
                     <p className="font-serif italic text-ink text-sm md:text-base leading-relaxed whitespace-pre-line break-words">
                       “{w.message}”
                     </p>
@@ -228,8 +230,8 @@ export const Wishes: React.FC = () => {
                         {w.name.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[#3f4d38] font-medium text-sm truncate">{w.name}</p>
-                        <p className="text-[10px] text-[#5e6f52]/70 tracking-wider uppercase">{formatDate(w.createdAt)}</p>
+                        <p className="text-ink font-medium text-sm truncate">{w.name}</p>
+                        <p className="text-[10px] text-ink/70 tracking-wider uppercase">{formatDate(w.createdAt, t.dateLocale)}</p>
                       </div>
                     </div>
                   </motion.article>
@@ -240,9 +242,9 @@ export const Wishes: React.FC = () => {
               <div className="text-center mt-6">
                 <button
                   onClick={() => setShowAll((s) => !s)}
-                  className="rounded-full border border-[#5e6f52]/40 bg-white/70 px-8 py-3 text-[#5e6f52] text-xs uppercase tracking-[0.25em] hover:bg-white transition-all"
+                  className="rounded-full border border-sage/40 bg-ivory/70 px-8 py-3 text-ink text-xs uppercase tracking-[0.25em] hover:bg-ivory transition-all"
                 >
-                  {showAll ? 'Show fewer' : `View all ${wishes.length} wishes`}
+                  {showAll ? t.showFewer : t.viewAll(wishes.length)}
                 </button>
               </div>
             )}

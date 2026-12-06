@@ -1,11 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useLang } from '../i18n';
 
 interface IntroOverlayProps {
   onEnter: () => void;
 }
 
 export const IntroOverlay: React.FC<IntroOverlayProps> = ({ onEnter }) => {
+  const { t } = useLang();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -20,7 +22,7 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ onEnter }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center w-full h-full overflow-hidden bg-[#2c3727]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center w-full h-full overflow-hidden bg-ink">
       <video
         ref={videoRef}
         muted
@@ -29,9 +31,9 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ onEnter }) => {
         onEnded={onEnter}
         className="absolute inset-0 w-full h-full object-cover"
       >
-        <source src="/new/gemini_generated_video_01e33faa.mp4" type="video/mp4" />
+        <source src="/gemini_generated_video_b7591e76.mp4" type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-gradient-to-t from-[#2c3727]/60 via-transparent to-[#2c3727]/30 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/30 pointer-events-none" />
 
       <AnimatePresence>
         {!isPlaying && (
@@ -42,14 +44,14 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ onEnter }) => {
             transition={{ duration: 0.8 }}
             className="relative z-10 w-full flex flex-col justify-end items-center pb-20 h-full text-center px-6"
           >
-            <p className="font-names text-5xl sm:text-6xl text-white drop-shadow-[0_4px_12px_rgba(44,55,39,0.8)]">Shashika &amp; Hasini</p>
-            <p className="mt-2 mb-8 text-[11px] sm:text-xs tracking-[0.4em] uppercase text-[#efe3c6] drop-shadow">30 · 12 · 2026</p>
+            <p className="font-names text-5xl sm:text-6xl text-ivory drop-shadow-[0_4px_12px_rgba(90,102,86,0.8)]">Shashika &amp; Hasini</p>
+            <p className="mt-2 mb-8 text-[11px] sm:text-xs tracking-[0.4em] uppercase text-ivory drop-shadow">30 · 12 · 2026</p>
             <button
               onClick={handlePlay}
-              className="relative font-sans px-10 py-4 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/60 shadow-[0_10px_40px_rgba(201,169,110,0.6)] hover:bg-white hover:text-[#3f4d38] hover:scale-105 transition-all duration-300 uppercase tracking-[0.3em] text-xs sm:text-sm"
+              className="relative font-sans px-10 py-4 rounded-full bg-ivory/20 backdrop-blur-md text-ivory border border-ivory/60 shadow-[0_10px_40px_rgba(197,164,109,0.6)] hover:bg-ivory hover:text-ink hover:scale-105 transition-all duration-300 uppercase tracking-[0.3em] text-xs sm:text-sm"
             >
-              <span className="absolute inset-0 rounded-full border border-white/50 animate-ping opacity-40" />
-              Open Invitation
+              <span className="absolute inset-0 rounded-full border border-ivory/50 animate-ping opacity-40" />
+              {t.openInvitation}
             </button>
           </motion.div>
         )}

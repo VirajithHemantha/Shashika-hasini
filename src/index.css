@@ -1,55 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Alex+Brush&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Alex+Brush&family=Noto+Serif+Sinhala:wght@300;400;500;600&family=Noto+Sans+Sinhala:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "Inter", sans-serif;
-  --font-display: "Cormorant Garamond", serif;
+  --font-serif: "Playfair Display", "Noto Serif Sinhala", serif;
+  --font-sans: "Inter", "Noto Sans Sinhala", sans-serif;
+  --font-display: "Cormorant Garamond", "Noto Serif Sinhala", serif;
 
-  /* Palette: Deep Sage Green + Warm Ivory + Champagne Gold */
-  --color-brand-sage: #5e6f52; /* Deep Sage Green */
-  --color-brand-sage-dark: #3f4d38;
-  --color-brand-gold: #c9a96e; /* Champagne Gold */
-  --color-brand-gold-light: #eadbb5;
-  --color-brand-gold-deep: #5e6f52;
-  
-  --color-brand-primary: #000000;
-  --color-brand-primary-light: #999999;
-  --color-brand-primary-deep: #000000;
-  --color-brand-primary-muted: #666666;
-  
-  --color-brand-champagne: #f3e7cf; /* Champagne / Ivory blend */
-  --color-brand-ivory: #faf6ec; /* Warm Ivory */
-  --color-brand-pink: #000000;
-  --color-brand-white: #FFFFFF;
-  --color-brand-accent: #333333;
-  --color-brand-dark: #000000;
+  /* The couple's palette — only these four colours (+ one deeper sage step for readable text) */
+  --color-sage: #879681;  /* Sage Green */
+  --color-ivory: #F5F0E5; /* Warm Ivory */
+  --color-gold: #C5A46D;  /* Antique Gold */
+  --color-beige: #D8D0C0; /* Soft Beige */
+  --color-ink: #5A6656;   /* deeper Sage Green, for text */
 
-  /* Church Theme */
-  --color-church-primary: #8F9779;
-  --color-church-light: #C0C8AD;
-  --color-church-bg: #F4F6F0;
-  
-  /* Poruwa Theme */
-  --color-poruwa-primary: #D4AF37;
-  --color-poruwa-light: #F3E5AB;
-  --color-poruwa-bg: #FDFBF7;
-
-  /* Homecoming Theme */
-  --color-homecoming-primary: #800020;
-  --color-homecoming-light: #A34A58;
-  --color-homecoming-bg: #FAF5F6;
-
-  /* Oldmoney Theme for Story */
-  --color-oldmoney-cream: #FFFFFF;
-  --color-oldmoney-brown: #000000;
-  --color-oldmoney-olive: #000000;
-  --color-oldmoney-taupe: #666666;
+  /* legacy names still used by a few class strings */
+  --color-brand-ivory: #F5F0E5;
+  --color-brand-gold: #C5A46D;
+  --color-brand-gold-deep: #5A6656;
 }
 
 @layer base {
   body {
-    @apply font-sans bg-brand-ivory text-stone-800 antialiased;
+    @apply font-sans bg-brand-ivory text-ink antialiased;
     background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
   }
 
@@ -66,23 +38,23 @@
 @layer utilities {
   /* ---------- Sage / Ivory / Champagne theme (class names kept from the original template) ---------- */
   .font-script {
-    font-family: 'Great Vibes', cursive;
+    font-family: 'Great Vibes', 'Noto Serif Sinhala', cursive;
   }
 
   /* Elegant brush script for the couple's names */
   .font-names {
-    font-family: 'Alex Brush', cursive;
+    font-family: 'Alex Brush', 'Noto Serif Sinhala', cursive;
   }
 
   /* Animated deep sage → champagne gold → deep sage shimmer for script headings */
   .text-sky-shimmer {
-    background-image: linear-gradient(110deg, #3f4d38 0%, #5e6f52 30%, #c9a96e 50%, #5e6f52 70%, #3f4d38 100%);
+    background-image: linear-gradient(110deg, #5A6656 0%, #879681 30%, #C5A46D 50%, #879681 70%, #5A6656 100%);
     background-size: 250% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     animation: sky-shimmer 7s ease-in-out infinite;
-    filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.8));
+    filter: drop-shadow(0 2px 6px rgba(245,240,229, 0.8));
     /* Script swashes overflow the glyph box; background-clip:text only paints
        inside the padding box, so give the flourishes room or they get sliced. */
     padding: 0.12em 0.3em;
@@ -90,36 +62,32 @@
     box-decoration-break: clone;
   }
 
-  .text-ink {
-    color: #4a5842;
-  }
-
   .glass-sky {
-    background: linear-gradient(160deg, rgba(253, 250, 243, 0.86), rgba(245, 238, 222, 0.7));
+    background: linear-gradient(160deg, rgba(245,240,229, 0.86), rgba(216,208,192, 0.7));
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(201, 169, 110, 0.45);
-    box-shadow: 0 25px 60px -15px rgba(63,77,56, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(197,164,109, 0.45);
+    box-shadow: 0 25px 60px -15px rgba(90,102,86, 0.35), inset 0 1px 0 rgba(245,240,229, 0.9);
   }
 
   .sky-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+    background: linear-gradient(90deg, transparent, #C5A46D, transparent);
   }
 
   .btn-sky {
-    background: linear-gradient(135deg, #4a5a40, #6f8262 50%, #4a5a40);
-    background-size: 200% 100%;
-    color: #faf6ec;
-    border: 1px solid rgba(201, 169, 110, 0.7);
-    box-shadow: 0 12px 30px -8px rgba(94,111,82, 0.6);
+    background: linear-gradient(135deg, #5A6656 0%, #5A6656 45%, #879681 100%);
+    background-size: 220% 100%;
+    color: #F5F0E5;
+    border: 1px solid rgba(197,164,109, 0.7);
+    box-shadow: 0 12px 30px -8px rgba(135,150,129, 0.6);
     transition: background-position 0.6s ease, transform 0.3s ease, box-shadow 0.3s ease;
   }
 
   .btn-sky:hover {
     background-position: 100% 0;
     transform: translateY(-2px);
-    box-shadow: 0 18px 40px -10px rgba(94,111,82, 0.7);
+    box-shadow: 0 18px 40px -10px rgba(135,150,129, 0.7);
   }
 
   .animate-slow-spin {
@@ -131,7 +99,7 @@
   }
 
   .glass {
-    @apply bg-white/40 backdrop-blur-md border border-white/20 shadow-xl;
+    @apply bg-ivory/40 backdrop-blur-md border border-ivory/20 shadow-xl;
   }
 
   .text-gradient-gold {
@@ -148,12 +116,12 @@
 }
 
 .wax-seal {
-  background: radial-gradient(circle at 30% 30%, #eadbb5, #c9a96e 45%, #8f7244);
+  background: radial-gradient(circle at 30% 30%, #D8D0C0, #C5A46D 45%, #C5A46D);
   box-shadow:
-    0 8px 25px rgba(0, 0, 0, 0.4),
-    inset -3px -3px 8px rgba(0, 0, 0, 0.3),
-    inset 3px 3px 8px rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+    0 8px 25px rgba(90,102,86, 0.4),
+    inset -3px -3px 8px rgba(90,102,86, 0.3),
+    inset 3px 3px 8px rgba(245,240,229, 0.6);
+  border: 1px solid rgba(245,240,229, 0.4);
 }
 
 .sakura-petal {
@@ -172,12 +140,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c9a96e;
+  background: #C5A46D;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #5e6f52;
+  background: #879681;
 }
 @keyframes sky-shimmer {
   0%, 100% { background-position: 100% 0; }
@@ -204,3 +172,12 @@
 }
 .animate-garland-sway { animation: garland-sway 9s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .animate-garland-sway { animation: none; } }
+
+/* ---------- Sinhala mode ----------
+   Script display fonts have no Sinhala glyphs, so Sinhala falls back to Noto Serif Sinhala,
+   which is far larger than the script at the same font-size: shrink it, and drop the wide
+   letter-spacing that breaks Sinhala vowel signs apart. */
+html[lang="si"] .si-shrink { font-size: 0.5em; line-height: 1.45; display: inline-block; }
+html[lang="si"] .si-shrink-sm { font-size: 0.72em; line-height: 1.5; display: inline-block; }
+html[lang="si"] [class*="tracking-"] { letter-spacing: 0.02em !important; }
+html[lang="si"] body { line-height: 1.75; }

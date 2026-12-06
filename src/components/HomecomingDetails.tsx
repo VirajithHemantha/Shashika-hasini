@@ -2,20 +2,21 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { MapPin, CalendarHeart, Clock } from 'lucide-react';
 import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
-
-const timeline = [
-  { time: '09:00 AM', label: 'Celebration Begins' },
-  { time: '04:00 PM', label: 'Celebration Ends' },
-];
+import { useLang } from '../i18n';
 
 export const HomecomingDetails: React.FC = () => {
+  const { t } = useLang();
+  const timeline = [
+    { time: t.startTime, label: t.celebrationBegins },
+    { time: t.endTime, label: t.celebrationEnds },
+  ];
   return (
     <section
       id="details"
-      className="w-full py-24 md:py-32 relative overflow-hidden bg-[#f3eddf]"
-      style={{ backgroundImage: `url('/sky/details-sage.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+      className="w-full py-24 md:py-32 relative overflow-hidden bg-ivory"
+      style={{ backgroundImage: `url('/palette/details-sage.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/30 to-white/60" />
+      <div className="absolute inset-0 bg-gradient-to-b from-ivory/60 via-ivory/30 to-ivory/60" />
       <Bloom variant={1} spin className="w-40 md:w-56 -top-10 -left-12 opacity-80" />
       <Bloom variant={2} spin className="w-36 md:w-52 bottom-10 -right-12 opacity-80" delay={0.4} />
 
@@ -29,8 +30,8 @@ export const HomecomingDetails: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <SkyHeading className="text-6xl md:text-8xl">The Details</SkyHeading>
-          <SkyOrnament label="Engagement Ceremony" className="mt-3" />
+          <SkyHeading className="text-6xl md:text-8xl">{t.theDetails}</SkyHeading>
+          <SkyOrnament label={t.ceremony} className="mt-3" />
         </motion.div>
 
         {/* Wedding Card */}
@@ -41,18 +42,18 @@ export const HomecomingDetails: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.2 }}
         >
-          <div className="absolute inset-3 border border-[#c9a96e]/30 rounded-t-[188px] rounded-b-[30px] pointer-events-none" />
+          <div className="absolute inset-3 border border-gold/30 rounded-t-[188px] rounded-b-[30px] pointer-events-none" />
           <Bloom variant={2} className="w-24 -top-10 left-1/2 -translate-x-1/2" />
 
-          <CalendarHeart className="w-9 h-9 text-[#5e6f52] mb-3" strokeWidth={1.2} />
-          <p className="text-[11px] md:text-xs text-[#c9a96e] tracking-[0.4em] uppercase font-medium">Wednesday</p>
-          <p className="font-serif text-[#3f4d38] text-5xl md:text-6xl my-1">30</p>
-          <p className="text-sm md:text-base font-serif text-[#5e6f52] tracking-[0.3em] uppercase mb-10">December 2026</p>
+          <CalendarHeart className="w-9 h-9 text-ink mb-3" strokeWidth={1.2} />
+          <p className="text-[11px] md:text-xs text-gold tracking-[0.4em] uppercase font-medium">{t.weekday}</p>
+          <p className="font-serif text-ink text-5xl md:text-6xl my-1">30</p>
+          <p className="text-sm md:text-base font-serif text-ink tracking-[0.3em] uppercase mb-10">{t.monthYear}</p>
 
-          <h3 className="font-script text-sky-shimmer text-4xl md:text-5xl mb-6">Engagement Day</h3>
+          <h3 className="font-script text-sky-shimmer text-4xl md:text-5xl mb-6"><span className="si-shrink-sm">{t.engagementDay}</span></h3>
 
           <div className="w-full max-w-sm mx-auto mb-12 relative">
-            <div className="absolute left-[18px] top-2 bottom-2 w-[1px] bg-gradient-to-b from-[#c9a96e]/0 via-[#c9a96e] to-[#c9a96e]/0" />
+            <div className="absolute left-[18px] top-2 bottom-2 w-[1px] bg-gradient-to-b from-gold/0 via-gold to-gold/0" />
             {timeline.map((item, i) => (
               <motion.div
                 key={item.label}
@@ -62,20 +63,20 @@ export const HomecomingDetails: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
               >
-                <div className="relative z-10 w-9 h-9 rounded-full bg-white border border-[#c9a96e]/60 shadow flex items-center justify-center shrink-0">
-                  <Clock className="w-4 h-4 text-[#5e6f52]" strokeWidth={1.5} />
+                <div className="relative z-10 w-9 h-9 rounded-full bg-ivory border border-gold/60 shadow flex items-center justify-center shrink-0">
+                  <Clock className="w-4 h-4 text-ink" strokeWidth={1.5} />
                 </div>
-                <div className="flex-1 flex items-center justify-between gap-3 border-b border-[#c9a96e]/25 pb-3">
+                <div className="flex-1 flex items-center justify-between gap-3 border-b border-gold/25 pb-3">
                   <span className="font-sans text-xs md:text-sm tracking-[0.2em] uppercase text-ink text-left">{item.label}</span>
-                  <span className="font-serif text-[#3f4d38] text-lg md:text-xl whitespace-nowrap">{item.time}</span>
+                  <span className="font-serif text-ink text-lg md:text-xl whitespace-nowrap">{item.time}</span>
                 </div>
               </motion.div>
             ))}
           </div>
 
-          <MapPin className="w-7 h-7 text-[#5e6f52] mb-2" strokeWidth={1.2} />
-          <p className="text-xl md:text-2xl font-serif text-[#3f4d38]">Amaya Green</p>
-          <p className="text-[11px] md:text-sm text-[#5e6f52] tracking-[0.25em] uppercase mt-1 mb-5">Weerangula, Attanagalla, Gampaha District</p>
+          <MapPin className="w-7 h-7 text-ink mb-2" strokeWidth={1.2} />
+          <p className="text-xl md:text-2xl font-serif text-ink">{t.venue}</p>
+          <p className="text-[11px] md:text-sm text-ink tracking-[0.25em] uppercase mt-1 mb-5">{t.venueFull}</p>
           <a
             href="https://www.google.com/maps/search/?api=1&query=Amaya+Green+Weerangula+Attanagalla"
             target="_blank"
@@ -83,7 +84,7 @@ export const HomecomingDetails: React.FC = () => {
             className="btn-sky inline-flex items-center gap-2 px-8 py-3 rounded-full"
           >
             <MapPin className="w-4 h-4" />
-            <span className="font-sans text-[11px] md:text-xs tracking-[0.25em] uppercase">Live Location</span>
+            <span className="font-sans text-[11px] md:text-xs tracking-[0.25em] uppercase">{t.liveLocation}</span>
           </a>
         </motion.div>
       </div>

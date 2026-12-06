@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { differenceInDays, differenceInHours, differenceInMinutes, differenceInSeconds } from 'date-fns';
 import { motion, AnimatePresence } from 'motion/react';
 import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
+import { useLang } from '../i18n';
 
 interface CountdownProps {
   targetDate: Date;
 }
 
 export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
+  const { t } = useLang();
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
@@ -26,22 +28,22 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
   }, [targetDate]);
 
   const items = [
-    { label: 'Days', value: timeLeft.days },
-    { label: 'Hours', value: timeLeft.hours },
-    { label: 'Mins', value: timeLeft.minutes },
-    { label: 'Secs', value: timeLeft.seconds },
+    { label: t.days, value: timeLeft.days },
+    { label: t.hours, value: timeLeft.hours },
+    { label: t.mins, value: timeLeft.minutes },
+    { label: t.secs, value: timeLeft.seconds },
   ];
 
   return (
     <section
-      className="w-full pt-10 pb-40 sm:pb-52 md:pb-64 overflow-hidden relative bg-[#f8f3e7]"
-      style={{ backgroundImage: 'url("/sky/bow-sky.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      className="w-full pt-10 pb-40 sm:pb-52 md:pb-64 overflow-hidden relative bg-ivory"
+      style={{ backgroundImage: 'url("/palette/bow-sky.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       {/* Watercolour meadow (from "download (8)"), mirror-tiled along the bottom */}
       <motion.div
         className="absolute bottom-0 inset-x-0 h-40 sm:h-52 md:h-64 pointer-events-none mix-blend-multiply"
         style={{
-          backgroundImage: "url('/sky/bow-meadow-strip.jpg')",
+          backgroundImage: "url('/palette/bow-meadow-strip.webp')",
           backgroundRepeat: 'repeat-x',
           backgroundSize: 'auto 100%',
           backgroundPosition: 'center bottom',
@@ -67,8 +69,8 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <SkyHeading className="text-6xl md:text-8xl">Forever Begins In</SkyHeading>
-            <SkyOrnament label="A grace-filled occasion" className="mt-4" />
+            <SkyHeading className="text-6xl md:text-8xl">{t.foreverBegins}</SkyHeading>
+            <SkyOrnament label={t.graceFilled} className="mt-4" />
           </motion.div>
 
           <motion.div
@@ -83,12 +85,12 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
                 key={item.label}
                 className="glass-sky flex flex-col items-center justify-center aspect-[3/4] rounded-t-full rounded-b-[28px] relative overflow-hidden"
               >
-                <div className="absolute inset-1.5 rounded-t-full rounded-b-[24px] border border-[#c9a96e]/30 pointer-events-none" />
+                <div className="absolute inset-1.5 rounded-t-full rounded-b-[24px] border border-gold/30 pointer-events-none" />
                 <div className="relative h-10 sm:h-16 md:h-20 overflow-hidden flex items-center">
                   <AnimatePresence mode="popLayout">
                     <motion.span
                       key={item.value}
-                      className="block font-serif text-3xl sm:text-5xl md:text-6xl text-[#3f4d38]"
+                      className="block font-serif text-3xl sm:text-5xl md:text-6xl text-ink"
                       style={{ fontVariantNumeric: 'tabular-nums' }}
                       initial={{ y: -30, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
@@ -99,8 +101,8 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
                     </motion.span>
                   </AnimatePresence>
                 </div>
-                <div className="w-6 sm:w-10 h-[1px] bg-[#c9a96e]/70 my-2" />
-                <div className="text-[9px] sm:text-xs text-[#5e6f52] font-medium uppercase tracking-[0.2em]">{item.label}</div>
+                <div className="w-6 sm:w-10 h-[1px] bg-gold/70 my-2" />
+                <div className="text-[9px] sm:text-xs text-ink font-medium uppercase tracking-[0.2em]">{item.label}</div>
               </div>
             ))}
           </motion.div>

@@ -19,6 +19,9 @@ import { IntroOverlay } from './components/IntroOverlay';
 import { HeroContent } from './components/HeroContent';
 import { CornerFlowers } from './components/CornerFlowers';
 import { Admin } from './components/Admin';
+import { OurStory } from './components/OurStory';
+import { PhotoGallery } from './components/PhotoGallery';
+import { LanguageToggle } from './i18n';
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(true);
@@ -70,8 +73,9 @@ export default function App() {
   }, [isMusicPlaying]);
 
   return (
-    <div className="relative min-h-screen font-sans selection:bg-[#c9a96e] selection:text-white overflow-x-hidden bg-brand-ivory">
+    <div className="relative min-h-screen font-sans selection:bg-gold selection:text-ivory overflow-x-hidden bg-brand-ivory">
       <FloatingPetals />
+      <LanguageToggle />
       
       {/* Background Music */}
       <audio
@@ -112,9 +116,9 @@ export default function App() {
             {/* Music Toggle Button */}
             <button
               onClick={toggleMusic}
-              className="fixed bottom-8 right-8 z-[60] w-14 h-14 glass rounded-full flex items-center justify-center text-brand-gold-deep hover:bg-[#5e6f52] hover:text-white transition-all active:scale-90 shadow-2xl group"
+              className="fixed bottom-8 right-8 z-[60] w-14 h-14 glass rounded-full flex items-center justify-center text-brand-gold-deep hover:bg-sage hover:text-ivory transition-all active:scale-90 shadow-2xl group"
             >
-              <div className="absolute inset-0 rounded-full border border-[#c9a96e]/40 scale-110 group-hover:scale-125 transition-transform" />
+              <div className="absolute inset-0 rounded-full border border-gold/40 scale-110 group-hover:scale-125 transition-transform" />
               {isMusicPlaying ? <Volume2 className="w-6 h-6" /> : <VolumeX className="w-6 h-6" />}
             </button>
 
@@ -125,6 +129,10 @@ export default function App() {
             <Countdown targetDate={weddingDate} />
 
             <HappyCouple />
+
+            <OurStory />
+
+            <PhotoGallery />
 
 
 

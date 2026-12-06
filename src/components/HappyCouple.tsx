@@ -1,10 +1,40 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
+import { PARENTS, type Bi } from '../content';
+import { useLang } from '../i18n';
+
+type Family = { father: Bi; mother: Bi; surname: Bi };
+
+/** "Mr. Sunil & Mrs. Kamala Kuruppuarachchi" (or "Mr. & Mrs. Kuruppuarachchi" until first names are in) */
+const ParentsLine: React.FC<{ family: Family; relation: string }> = ({ family, relation }) => {
+  const { lang, pick } = useLang();
+  const father = pick(family.father).trim();
+  const mother = pick(family.mother).trim();
+  const surname = pick(family.surname);
+  if (lang === 'si') {
+    const names = father || mother ? `${surname} ${father} මහතා සහ ${mother} මහත්මියගේ` : `${surname} මහතා සහ මහත්මියගේ`;
+    return (
+      <>
+        {names}
+        <br />
+        {relation}
+      </>
+    );
+  }
+  const names = father || mother ? `Mr. ${father} & Mrs. ${mother} ${surname}` : `Mr. & Mrs. ${surname}`;
+  return (
+    <>
+      {relation}
+      <br />
+      <span className="not-italic font-medium">{names}</span>
+    </>
+  );
+};
 
 const Person: React.FC<{ name: string; role: string; parents: React.ReactNode }> = ({ name, role, parents }) => (
   <div className="flex-1 min-w-0 w-full text-center">
-    <h3 className="font-serif text-[#3f4d38] text-3xl sm:text-4xl md:text-5xl tracking-[0.12em] sm:tracking-[0.15em] uppercase break-words">{name}</h3>
+    <h3 className="font-serif text-ink text-3xl sm:text-4xl md:text-5xl tracking-[0.12em] sm:tracking-[0.15em] uppercase break-words">{name}</h3>
     <SkyOrnament label={role} className="my-4 [&>div]:w-8 sm:[&>div]:w-16 md:[&>div]:w-24" />
     <p className="font-serif text-ink text-sm sm:text-base md:text-lg leading-relaxed italic px-2 sm:px-0">{parents}</p>
   </div>
@@ -14,17 +44,18 @@ const cardClass =
   'w-full glass-sky rounded-[32px] px-5 pt-10 pb-9 sm:p-10 flex flex-col items-center gap-10 sm:gap-10';
 
 export const HappyCouple: React.FC = () => {
+  const { t } = useLang();
   return (
     <section
       aria-label="The happy couple"
-      className="w-full py-24 md:py-32 relative overflow-hidden flex items-center justify-center min-h-[100dvh] bg-[#efe9da]"
+      className="w-full py-24 md:py-32 relative overflow-hidden flex items-center justify-center min-h-[100dvh] bg-beige"
       style={{
-        backgroundImage: `url('/sky/chiffon-frame.jpg')`,
+        backgroundImage: `url('/palette/chiffon-frame.jpg')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
     >
-      <div className="absolute inset-0 bg-white/25" />
+      <div className="absolute inset-0 bg-ivory/25" />
       <Bloom variant={2} className="w-28 md:w-40 -top-4 -right-6 md:right-10 opacity-90" />
       <Bloom variant={1} className="w-24 md:w-36 bottom-6 -left-6 md:left-8" delay={0.3} />
 
@@ -36,9 +67,9 @@ export const HappyCouple: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.9 }}
         >
-          <SkyHeading className="text-6xl md:text-8xl">The Happy<br />Couple</SkyHeading>
+          <SkyHeading className="text-6xl md:text-8xl">{t.happyCouple[0]}<br />{t.happyCouple[1]}</SkyHeading>
           <p className="mt-5 font-serif italic text-ink text-lg md:text-2xl leading-snug">
-            What began as a moment<br />became our forever
+            {t.coupleTagline[0]}<br />{t.coupleTagline[1]}
           </p>
           <SkyOrnament className="mt-6" />
         </motion.div>
@@ -51,9 +82,9 @@ export const HappyCouple: React.FC = () => {
           transition={{ duration: 1 }}
         >
           <Person
-            name="Shashika Amith"
-            role="The Groom"
-            parents={<>Son of Mr. &amp; Mrs.<br className="hidden sm:block" /> Kuruppuarachchi</>}
+            name={t.groomName}
+            role={t.theGroom}
+            parents={<ParentsLine family={PARENTS.groom} relation={t.sonOf} />}
           />
         </motion.div>
 
@@ -65,9 +96,9 @@ export const HappyCouple: React.FC = () => {
           transition={{ duration: 1 }}
         >
           <Person
-            name="Hasini Saumya"
-            role="The Bride"
-            parents={<>Daughter of Mr. &amp; Mrs.<br className="hidden sm:block" /> Rajapaksha</>}
+            name={t.brideName}
+            role={t.theBride}
+            parents={<ParentsLine family={PARENTS.bride} relation={t.daughterOf} />}
           />
         </motion.div>
       </div>

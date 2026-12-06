@@ -2,6 +2,7 @@ import React, { useMemo, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { SkyOrnament } from './SkyDecor';
+import { useLang } from '../i18n';
 
 /**
  * Hero built from layers of the "download (7)" watercolour:
@@ -32,7 +33,7 @@ const ArchFrame: React.FC = () => (
     <motion.path
       d="M2,99 L2,30 A48,29 0 0 1 98,30 L98,99 Z"
       fill="none"
-      stroke="#c9a96e"
+      stroke="#C5A46D"
       strokeWidth="1.2"
       vectorEffect="non-scaling-stroke"
       initial={{ pathLength: 0, opacity: 0 }}
@@ -42,7 +43,7 @@ const ArchFrame: React.FC = () => (
     <motion.path
       d="M4.5,97 L4.5,31 A45.5,27 0 0 1 95.5,31 L95.5,97 Z"
       fill="none"
-      stroke="#c9a96e"
+      stroke="#C5A46D"
       strokeOpacity="0.7"
       strokeWidth="0.8"
       vectorEffect="non-scaling-stroke"
@@ -71,7 +72,7 @@ const Sparkles: React.FC = () => {
       {dots.map((d) => (
         <motion.span
           key={d.id}
-          className="absolute rounded-full bg-white shadow-[0_0_10px_3px_rgba(255,255,255,0.9)]"
+          className="absolute rounded-full bg-ivory shadow-[0_0_10px_3px_rgba(245,240,229,0.9)]"
           style={{ left: `${d.left}%`, top: `${d.top}%`, width: d.size, height: d.size }}
           animate={{ opacity: [0, 1, 0], scale: [0.4, 1.2, 0.4] }}
           transition={{ duration: d.duration, delay: d.delay, repeat: Infinity, ease: 'easeInOut' }}
@@ -82,6 +83,7 @@ const Sparkles: React.FC = () => {
 };
 
 export const HeroContent: React.FC = () => {
+  const { t } = useLang();
   const searchParams = new URLSearchParams(window.location.search);
   const prefix = searchParams.get('prefix');
   const name = searchParams.get('name');
@@ -120,17 +122,17 @@ export const HeroContent: React.FC = () => {
     <section
       ref={ref}
       aria-label="Hero"
-      className="relative w-full min-h-[100dvh] overflow-hidden flex items-center justify-center bg-[#f7f1e3]"
+      className="relative w-full min-h-[100dvh] overflow-hidden flex items-center justify-center bg-ivory"
     >
       {/* Sky base */}
       <motion.div
         className="absolute inset-0 z-0"
-        style={{ backgroundImage: "url('/sky/hero-sage.jpg')", backgroundSize: 'cover', backgroundPosition: 'center' }}
+        style={{ backgroundImage: "url('/palette/hero-sage.jpg')", backgroundSize: 'cover', backgroundPosition: 'center' }}
         initial={{ scale: 1.15 }}
         animate={{ scale: 1 }}
         transition={{ duration: 8, ease: 'easeOut' }}
       />
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.85)_0%,rgba(255,255,255,0.3)_45%,transparent_75%)]" />
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(245,240,229,0.85)_0%,rgba(245,240,229,0.3)_45%,transparent_75%)]" />
 
       <Sparkles />
 
@@ -144,7 +146,7 @@ export const HeroContent: React.FC = () => {
         >
           <div
             className="h-[17vh] sm:h-[22vh] md:h-[28vh] origin-top animate-garland-sway -mx-4"
-            style={stripStyle('/sky/hero-garland-sage.jpg', 'down')}
+            style={stripStyle('/palette/hero-garland-sage.jpg', 'down')}
           />
         </motion.div>
       </motion.div>
@@ -153,7 +155,7 @@ export const HeroContent: React.FC = () => {
       <motion.div className="hidden md:block absolute bottom-0 inset-x-0 z-20 pointer-events-none" style={{ y: meadowY }}>
         <motion.div
           className="h-[17vh] sm:h-[22vh] md:h-[30vh] origin-bottom"
-          style={stripStyle('/sky/hero-meadow-sage.jpg', 'up')}
+          style={stripStyle('/palette/hero-meadow-sage.jpg', 'up')}
           initial={{ y: '100%', opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 2.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -172,8 +174,8 @@ export const HeroContent: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1.2 }}
           >
-            <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] font-sans text-[#5e6f52]">We cordially invite</p>
-            <p className="font-serif text-xl sm:text-3xl text-[#3f4d38]">{guestNameString}</p>
+            <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] font-sans text-ink">{t.cordiallyInvite}</p>
+            <p className="font-serif text-xl sm:text-3xl text-ink">{guestNameString}</p>
           </motion.div>
         )}
 
@@ -181,12 +183,12 @@ export const HeroContent: React.FC = () => {
           {/* Soft rotating halo of light behind the arch */}
           <div
             className="absolute -inset-16 sm:-inset-24 -z-10 rounded-full opacity-70 blur-2xl animate-slow-spin pointer-events-none"
-            style={{ background: 'conic-gradient(from 0deg, rgba(197,207,184,0.0), rgba(197,207,184,0.55), rgba(255,255,255,0.0), rgba(201,169,110,0.35), rgba(197,207,184,0.0), rgba(197,207,184,0.5), rgba(197,207,184,0.0))' }}
+            style={{ background: 'conic-gradient(from 0deg, rgba(135,150,129,0.0), rgba(135,150,129,0.55), rgba(245,240,229,0.0), rgba(197,164,109,0.35), rgba(135,150,129,0.0), rgba(135,150,129,0.5), rgba(135,150,129,0.0))' }}
             aria-hidden="true"
           />
           {/* Frosted glass arch body */}
           <motion.div
-            className="absolute inset-0 bg-white/45 backdrop-blur-md shadow-[0_30px_70px_-20px_rgba(63,77,56,0.45)]"
+            className="absolute inset-0 bg-ivory/45 backdrop-blur-md shadow-[0_30px_70px_-20px_rgba(90,102,86,0.45)]"
             style={{ borderRadius: '50% 50% 0 0 / 29% 29% 0 0' }}
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -203,23 +205,23 @@ export const HeroContent: React.FC = () => {
             transition={{ duration: 1.4, delay: 2.6, type: 'spring', bounce: 0.35 }}
             aria-hidden="true"
           >
-            <img src="/sky/flower-2.png" alt="" className="w-11 sm:w-14 -mr-3 rotate-[-25deg] drop-shadow-md" />
-            <img src="/sky/flower-1.png" alt="" className="w-[4.5rem] sm:w-24 relative z-10 animate-slow-spin drop-shadow-lg" />
-            <img src="/sky/flower-2.png" alt="" className="w-11 sm:w-14 -ml-3 rotate-[25deg] drop-shadow-md" />
+            <img src="/palette/flower-2.png" alt="" className="w-11 sm:w-14 -mr-3 rotate-[-25deg] drop-shadow-md" />
+            <img src="/palette/flower-1.png" alt="" className="w-[4.5rem] sm:w-24 relative z-10 animate-slow-spin drop-shadow-lg" />
+            <img src="/palette/flower-2.png" alt="" className="w-11 sm:w-14 -ml-3 rotate-[25deg] drop-shadow-md" />
           </motion.div>
 
           {/* Blooms at the arch base corners */}
-          <img src="/sky/flower-1.png" alt="" aria-hidden="true" className="absolute -bottom-6 -left-7 w-16 sm:w-20 animate-sway drop-shadow-lg pointer-events-none" />
-          <img src="/sky/flower-2.png" alt="" aria-hidden="true" className="absolute -bottom-5 -right-6 w-14 sm:w-[4.5rem] animate-sway drop-shadow-lg pointer-events-none" style={{ animationDelay: '-3s' }} />
+          <img src="/palette/flower-1.png" alt="" aria-hidden="true" className="absolute -bottom-6 -left-7 w-16 sm:w-20 animate-sway drop-shadow-lg pointer-events-none" />
+          <img src="/palette/flower-2.png" alt="" aria-hidden="true" className="absolute -bottom-5 -right-6 w-14 sm:w-[4.5rem] animate-sway drop-shadow-lg pointer-events-none" style={{ animationDelay: '-3s' }} />
 
           <div className="relative">
             <motion.p
-              className="text-[10px] sm:text-xs tracking-[0.4em] uppercase font-sans text-[#5e6f52] font-medium"
+              className="text-[10px] sm:text-xs tracking-[0.4em] uppercase font-sans text-ink font-medium"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.4 }}
             >
-              We invite you to celebrate
+              {t.heroInvite}
             </motion.p>
             <motion.p
               className="mt-1 font-serif italic text-ink text-sm sm:text-base"
@@ -227,7 +229,7 @@ export const HeroContent: React.FC = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1.6 }}
             >
-              our engagement
+              {t.heroOccasion}
             </motion.p>
 
             <div className="my-3 sm:my-5 flex flex-col items-center">
@@ -240,7 +242,7 @@ export const HeroContent: React.FC = () => {
                 Shashika
               </motion.h1>
               <motion.span
-                className="font-names text-4xl sm:text-5xl text-[#c9a96e] leading-none -my-2 drop-shadow-[0_2px_6px_rgba(201,169,110,0.5)]"
+                className="font-names text-4xl sm:text-5xl text-gold leading-none -my-2 drop-shadow-[0_2px_6px_rgba(197,164,109,0.5)]"
                 initial={{ opacity: 0, scale: 0.3, rotate: -30 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 transition={{ duration: 1, delay: 2.4, type: 'spring', bounce: 0.4 }}
@@ -263,17 +265,17 @@ export const HeroContent: React.FC = () => {
               transition={{ duration: 1, delay: 2.8 }}
             >
               <SkyOrnament />
-              <div className="mt-4 flex items-center justify-center gap-3 sm:gap-5 font-serif text-[#3f4d38]">
-                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#c9a96e]/50 py-1.5 w-20 sm:w-24">Wednesday</span>
+              <div className="mt-4 flex items-center justify-center gap-3 sm:gap-5 font-serif text-ink">
+                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-gold/50 py-1.5 w-20 sm:w-24">{t.weekday}</span>
                 <span className="flex flex-col items-center leading-none">
-                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-[#5e6f52]">December</span>
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-ink">{t.month}</span>
                   <span className="text-4xl sm:text-5xl my-0.5">30</span>
-                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] text-[#5e6f52]">2026</span>
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.3em] text-ink">2026</span>
                 </span>
-                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-[#c9a96e]/50 py-1.5 w-20 sm:w-24">09:00 AM</span>
+                <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase border-y border-gold/50 py-1.5 w-20 sm:w-24">{t.startTime}</span>
               </div>
               <p className="mt-5 text-[10px] sm:text-xs tracking-[0.3em] uppercase text-ink leading-relaxed">
-                Amaya Green<br />Weerangula · Attanagalla
+                {t.venue}<br />{t.venueShort}
               </p>
             </motion.div>
           </div>
@@ -287,8 +289,8 @@ export const HeroContent: React.FC = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 3.5, duration: 1 }}
       >
-        <div className="flex flex-col items-center animate-bounce text-[#3f4d38] bg-white/60 backdrop-blur-sm rounded-full px-4 py-1.5">
-          <p className="text-[10px] font-sans tracking-[0.25em] uppercase">Scroll</p>
+        <div className="flex flex-col items-center animate-bounce text-ink bg-ivory/60 backdrop-blur-sm rounded-full px-4 py-1.5">
+          <p className="text-[10px] font-sans tracking-[0.25em] uppercase">{t.scroll}</p>
           <ChevronDown className="h-4 w-4" />
         </div>
       </motion.div>

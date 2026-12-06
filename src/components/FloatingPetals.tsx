@@ -36,9 +36,9 @@ export const FloatingPetals: React.FC = () => {
       {petals.map((p) => (
         <motion.img
           key={p.id}
-          src={`/sky/flower-${p.variant}.png`}
+          src={`/palette/flower-${p.variant}.png`}
           alt=""
-          className="absolute top-0 left-0 drop-shadow-[0_4px_8px_rgba(94,111,82,0.3)]"
+          className="absolute top-0 left-0 drop-shadow-[0_4px_8px_rgba(135,150,129,0.3)]"
           style={{ width: p.size, height: p.size }}
           initial={{ x: `${p.x}vw`, y: '-10vh', rotate: p.rotation, opacity: 0 }}
           animate={{
