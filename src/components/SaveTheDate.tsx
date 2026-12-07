@@ -34,11 +34,11 @@ export const SaveTheDate: React.FC = () => {
           <div className="absolute -inset-3 md:-inset-4 border border-gold/70" aria-hidden="true" />
           <div className="absolute -inset-1.5 md:-inset-2 border border-gold/40" aria-hidden="true" />
           <img
-            src="/photos/save-the-date.jpg"
+            src="/photos/save-the-date-beach.jpg"
             alt={t.saveDateAlt}
             loading="lazy"
             decoding="async"
-            className="relative block w-full aspect-[1086/1448] object-cover shadow-[0_30px_60px_-20px_rgba(90,102,86,0.6)]"
+            className="relative block w-full aspect-[900/1600] object-cover shadow-[0_30px_60px_-20px_rgba(90,102,86,0.6)]"
           />
         </motion.figure>
       </div>

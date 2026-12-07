@@ -36,7 +36,7 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
 
   return (
     <section
-      className="w-full pt-10 pb-40 sm:pb-52 md:pb-64 overflow-hidden relative bg-ivory"
+      className="w-full pt-6 md:pt-10 pb-40 sm:pb-52 md:pb-64 overflow-hidden relative bg-ivory"
       style={{ backgroundImage: 'url("/palette/bow-sky.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       {/* Watercolour meadow (from "download (8)"), mirror-tiled along the bottom */}
@@ -62,7 +62,7 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
       <Bloom variant={2} className="w-24 sm:w-32 md:w-44 -top-6 -right-8 md:-top-8 md:-right-10 z-20" delay={0.3} />
 
       <div className="container px-4 md:px-6 mx-auto relative z-10">
-        <div className="flex flex-col items-center text-center pt-20 md:pt-28">
+        <div className="flex flex-col items-center text-center pt-16 md:pt-28">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}

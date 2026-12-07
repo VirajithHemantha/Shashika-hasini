@@ -15,7 +15,7 @@ const PhotoFeature: React.FC<{
   objectPosition?: string;
   velvet?: boolean;
 }> = ({ id, title, line, src, alt, reverse = false, objectPosition = 'center', velvet = false }) => (
-  <section id={id} aria-label={title} className={`relative w-full pt-20 md:pt-28 overflow-hidden ${velvet ? 'pb-40 md:pb-48' : 'pb-20 md:pb-28'}`}>
+  <section id={id} aria-label={title} className={`relative w-full pt-16 md:pt-28 overflow-hidden ${velvet ? 'pb-40 md:pb-48' : 'pb-16 md:pb-28'}`}>
     <LuxeBackdrop drape={velvet} />
 
     <div
