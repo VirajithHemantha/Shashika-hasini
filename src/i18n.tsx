@@ -133,7 +133,7 @@ const si: Dict = {
   venueFull: 'වීරන්ගුල, අත්තනගල්ල, ගම්පහ දිස්ත්‍රික්කය',
   scroll: 'පහළට',
   couplePhotoAlt: 'ශෂික සහ හසිනි',
-  foreverBegins: 'සදාකාලය ඇරඹෙන්නට',
+  foreverBegins: 'සුබ මොහොත එළඹෙන තුරු',
   graceFilled: 'ආශීර්වාද පිරි දිනයක්',
   days: 'දින',
   hours: 'පැය',

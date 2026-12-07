@@ -44,11 +44,11 @@ const cardClass =
   'w-full glass-sky rounded-[32px] px-5 pt-10 pb-9 sm:p-10 flex flex-col items-center gap-10 sm:gap-10';
 
 export const HappyCouple: React.FC = () => {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <section
       aria-label="The happy couple"
-      className="w-full py-24 md:py-32 relative overflow-hidden flex items-center justify-center min-h-[100dvh] bg-beige"
+      className="w-full pt-14 pb-20 md:py-32 relative overflow-hidden flex items-center justify-center md:min-h-[100dvh] bg-beige"
       style={{
         backgroundImage: `url('/palette/chiffon-frame.jpg')`,
         backgroundSize: 'cover',
@@ -61,17 +61,19 @@ export const HappyCouple: React.FC = () => {
 
       <div className="container px-4 md:px-8 mx-auto relative z-10 flex flex-col items-center max-w-4xl">
         <motion.div
-          className="text-center mb-14 md:mb-20"
+          className="text-center mb-10 md:mb-20"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9 }}
         >
-          <SkyHeading className="text-6xl md:text-8xl">{t.happyCouple[0]}<br />{t.happyCouple[1]}</SkyHeading>
-          <p className="mt-5 font-serif italic text-ink text-lg md:text-2xl leading-snug">
+          <SkyHeading className="text-6xl md:text-8xl">
+            {lang === 'si' ? t.happyCouple.join(' ') : <>{t.happyCouple[0]}<br />{t.happyCouple[1]}</>}
+          </SkyHeading>
+          <p className="mt-3 md:mt-5 font-serif italic text-ink text-lg md:text-2xl leading-snug">
             {t.coupleTagline[0]}<br />{t.coupleTagline[1]}
           </p>
-          <SkyOrnament className="mt-6" />
+          <SkyOrnament className="mt-4 md:mt-6" />
         </motion.div>
 
         <motion.div
