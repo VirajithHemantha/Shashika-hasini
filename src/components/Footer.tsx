@@ -32,7 +32,6 @@ export const Footer: React.FC = () => {
             <ul className="space-y-4">
               {[
                 ['story', t.story],
-                ['gallery', t.gallery],
                 ['details', t.details],
                 ['rsvp', t.rsvp],
                 ['wishes', t.wishes],

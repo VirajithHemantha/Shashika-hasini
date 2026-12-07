@@ -1,51 +1,88 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
-import { Photo } from './Photo';
-import { STORY_PHOTOS } from '../content';
+import { SkyHeading, SkyOrnament } from './SkyDecor';
+import { LuxeBackdrop } from './LuxeBackdrop';
 import { useLang } from '../i18n';
 
+/** One photograph in a gold arch with heading and a short line, image left or right. */
+const PhotoFeature: React.FC<{
+  id: string;
+  title: string;
+  line: string;
+  src: string;
+  alt: string;
+  reverse?: boolean;
+  objectPosition?: string;
+  velvet?: boolean;
+}> = ({ id, title, line, src, alt, reverse = false, objectPosition = 'center', velvet = false }) => (
+  <section id={id} aria-label={title} className={`relative w-full pt-20 md:pt-28 overflow-hidden ${velvet ? 'pb-40 md:pb-48' : 'pb-20 md:pb-28'}`}>
+    <LuxeBackdrop drape={velvet} />
+
+    <div
+      className={`relative z-10 container mx-auto px-4 md:px-6 max-w-5xl flex flex-col items-center gap-12 md:gap-20 ${
+        reverse ? 'md:flex-row-reverse' : 'md:flex-row'
+      }`}
+    >
+      <motion.div
+        className="relative w-64 sm:w-72 md:w-80 shrink-0 aspect-[4/5] rounded-t-full p-2 bg-ivory/80 border border-gold/70 shadow-[0_25px_50px_-20px_rgba(90,102,86,0.55)]"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 1 }}
+      >
+        <div className="absolute inset-[5px] rounded-t-full border border-gold/40 pointer-events-none z-10" />
+        <span
+          className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rotate-45 bg-gold shadow-[0_0_10px_rgba(197,164,109,0.7)] z-20"
+          aria-hidden="true"
+        />
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover rounded-t-full"
+          style={{ objectPosition }}
+        />
+      </motion.div>
+
+      <motion.div
+        className="text-center md:text-left flex flex-col items-center md:items-start"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.9, delay: 0.15 }}
+      >
+        <SkyHeading className="text-6xl md:text-8xl">{title}</SkyHeading>
+        <SkyOrnament className="mt-2" />
+        <p className="mt-5 font-serif italic text-ink text-lg md:text-2xl max-w-sm">{line}</p>
+      </motion.div>
+    </div>
+  </section>
+);
+
+/** "The Promise" (the ring photograph) followed by "Our Story" (the two of them together). */
 export const OurStory: React.FC = () => {
   const { t } = useLang();
-
   return (
-    <section
-      id="story"
-      aria-label={t.ourStory}
-      className="w-full py-24 md:py-32 relative overflow-hidden bg-ivory"
-      style={{ backgroundImage: "url('/palette/hero-clouds.jpg')", backgroundSize: 'cover', backgroundPosition: 'center' }}
-    >
-      <Bloom variant={1} className="w-24 md:w-36 -top-6 -left-8 md:left-6" />
-      <Bloom variant={2} className="w-20 md:w-32 bottom-10 -right-8 md:right-6" delay={0.3} />
-
-      <div className="container px-4 md:px-6 mx-auto relative z-10 max-w-5xl">
-        <motion.div
-          className="flex flex-col items-center text-center mb-14 md:mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <SkyHeading className="text-6xl md:text-8xl">{t.ourStory}</SkyHeading>
-          <SkyOrnament className="mt-3" />
-        </motion.div>
-
-        <div className="flex flex-col md:flex-row items-center md:items-end justify-center gap-10 md:gap-8">
-          {STORY_PHOTOS.map((src, i) => (
-            <motion.div
-              key={src}
-              className={`relative w-60 sm:w-64 md:w-1/3 max-w-xs aspect-[4/5] rounded-t-full p-2 bg-ivory/80 border border-gold/60 shadow-[0_25px_50px_-20px_rgba(90,102,86,0.5)] ${i === 1 ? 'md:mb-12' : ''}`}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.9, delay: i * 0.15 }}
-            >
-              <div className="absolute inset-[5px] rounded-t-full border border-gold/30 pointer-events-none z-10" />
-              <Photo src={src} alt={`${t.ourStory} ${i + 1}`} className="w-full h-full object-cover rounded-t-full" />
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <>
+      <PhotoFeature
+        id="promise"
+        title={t.thePromise}
+        line={t.promiseLine}
+        src="/photos/the-promise.jpg"
+        alt={t.promiseAlt}
+        objectPosition="40% 50%"
+      />
+      <PhotoFeature
+        id="story"
+        title={t.ourStory}
+        line={t.storyLine}
+        src="/photos/our-story.jpg"
+        alt={t.storyAlt}
+        objectPosition="60% 40%"
+        reverse
+        velvet
+      />
+    </>
   );
 };

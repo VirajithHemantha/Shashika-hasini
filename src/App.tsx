@@ -20,7 +20,7 @@ import { HeroContent } from './components/HeroContent';
 import { CornerFlowers } from './components/CornerFlowers';
 import { Admin } from './components/Admin';
 import { OurStory } from './components/OurStory';
-import { PhotoGallery } from './components/PhotoGallery';
+import { SaveTheDate } from './components/SaveTheDate';
 import { LanguageToggle } from './i18n';
 
 export default function App() {
@@ -126,13 +126,14 @@ export default function App() {
 
             <HeroContent />
 
+            <SaveTheDate />
+
             <Countdown targetDate={weddingDate} />
 
             <HappyCouple />
 
             <OurStory />
 
-            <PhotoGallery />
 
 
 

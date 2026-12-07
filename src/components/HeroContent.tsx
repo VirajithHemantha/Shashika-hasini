@@ -1,28 +1,15 @@
-import React, { useMemo, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import React, { useMemo } from 'react';
+import { motion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { SkyOrnament } from './SkyDecor';
 import { useLang } from '../i18n';
+import { LuxeBackdrop } from './LuxeBackdrop';
 
 /**
- * Hero built from layers of the "download (7)" watercolour:
- *  - cloud sky as the base
- *  - hanging garland (top) that drops in and sways
- *  - flower meadow (bottom) that rises up
- * Strips are mirror-tiled so they repeat seamlessly at any screen width.
+ * Main cover: the couple inside the antique-gold engagement ring, set on
+ * ivory marble with flowing sage velvet and geometric gold detail (no florals),
+ * beside the gold arch with the names and date.
  */
-const stripStyle = (src: string, fade: 'down' | 'up'): React.CSSProperties => {
-  const mask = `linear-gradient(to ${fade === 'down' ? 'bottom' : 'top'}, #000 62%, transparent 100%)`;
-  return {
-    backgroundImage: `url('${src}')`,
-    backgroundRepeat: 'repeat-x',
-    backgroundSize: 'auto 100%',
-    backgroundPosition: `center ${fade === 'down' ? 'top' : 'bottom'}`,
-    maskImage: mask,
-    WebkitMaskImage: mask,
-  };
-};
-
 const ArchFrame: React.FC = () => (
   <svg
     className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
@@ -110,62 +97,27 @@ export const HeroContent: React.FC = () => {
     guestNameString = getDisplayName(prefix || '', name || '');
   }
 
-  // Parallax: garland lifts away, meadow sinks, content drifts slower
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const garlandY = useTransform(scrollYProgress, [0, 1], ['0%', '-35%']);
-  const meadowY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
   return (
     <section
-      ref={ref}
       aria-label="Hero"
       className="relative w-full min-h-[100dvh] overflow-hidden flex items-center justify-center bg-ivory"
     >
-      {/* Sky base */}
+      {/* Marble, sage velvet and geometric gold */}
       <motion.div
         className="absolute inset-0 z-0"
-        style={{ backgroundImage: "url('/palette/hero-sage.jpg')", backgroundSize: 'cover', backgroundPosition: 'center' }}
-        initial={{ scale: 1.15 }}
+        initial={{ scale: 1.08 }}
         animate={{ scale: 1 }}
         transition={{ duration: 8, ease: 'easeOut' }}
-      />
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(245,240,229,0.85)_0%,rgba(245,240,229,0.3)_45%,transparent_75%)]" />
+      >
+        <LuxeBackdrop />
+      </motion.div>
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(245,240,229,0.7)_0%,rgba(245,240,229,0.2)_50%,transparent_80%)]" />
 
       <Sparkles />
 
-      {/* Hanging garland */}
-      {/* Phones show the full hero image (its own flowers); wider screens add the matching strips */}
-      <motion.div className="hidden md:block absolute top-0 inset-x-0 z-20 pointer-events-none" style={{ y: garlandY }}>
-        <motion.div
-          initial={{ y: '-100%', opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div
-            className="h-[17vh] sm:h-[22vh] md:h-[28vh] origin-top animate-garland-sway -mx-4"
-            style={stripStyle('/palette/hero-garland-sage.jpg', 'down')}
-          />
-        </motion.div>
-      </motion.div>
-
-      {/* Rising meadow */}
-      <motion.div className="hidden md:block absolute bottom-0 inset-x-0 z-20 pointer-events-none" style={{ y: meadowY }}>
-        <motion.div
-          className="h-[17vh] sm:h-[22vh] md:h-[30vh] origin-bottom"
-          style={stripStyle('/palette/hero-meadow-sage.jpg', 'up')}
-          initial={{ y: '100%', opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 2.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </motion.div>
-
       {/* Content */}
       <motion.div
-        className="relative z-30 w-full flex flex-col items-center px-4 pt-[12vh] pb-[13vh] sm:pt-[16vh] sm:pb-[18vh] md:pt-[20vh] md:pb-[24vh]"
-        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative z-30 w-full flex flex-col items-center px-4 pt-16 pb-24 sm:pt-20 md:pt-24 md:pb-28"
       >
         {guestNameString && (
           <motion.div
@@ -178,6 +130,25 @@ export const HeroContent: React.FC = () => {
             <p className="font-serif text-xl sm:text-3xl text-ink">{guestNameString}</p>
           </motion.div>
         )}
+
+        <div className="w-full max-w-6xl flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
+        {/* Cover photograph: couple inside the gold ring */}
+        <motion.figure
+          className="relative w-[82%] max-w-[19rem] sm:max-w-sm lg:max-w-md shrink-0"
+          initial={{ opacity: 0, y: 30, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="absolute -inset-3 sm:-inset-4 border border-gold/70" aria-hidden="true" />
+          <div className="absolute -inset-1.5 sm:-inset-2 border border-gold/40" aria-hidden="true" />
+          <img
+            src="/photos/cover-ring.jpg"
+            alt={t.coverAlt}
+            fetchPriority="high"
+            decoding="async"
+            className="relative block w-full aspect-[1086/1448] object-cover shadow-[0_30px_60px_-20px_rgba(90,102,86,0.6)]"
+          />
+        </motion.figure>
 
         <div className="relative w-[92%] max-w-[21rem] sm:max-w-md md:max-w-lg px-4 sm:px-10 pt-20 sm:pt-24 pb-10 text-center">
           {/* Soft rotating halo of light behind the arch */}
@@ -197,22 +168,14 @@ export const HeroContent: React.FC = () => {
           />
           <ArchFrame />
 
-          {/* Floral crown at the arch apex */}
-          <motion.div
-            className="absolute -top-9 sm:-top-11 left-1/2 -translate-x-1/2 flex items-end pointer-events-none"
-            initial={{ opacity: 0, y: -20, scale: 0.6 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1.4, delay: 2.6, type: 'spring', bounce: 0.35 }}
+          {/* Gold diamond at the arch apex */}
+          <motion.span
+            className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rotate-45 bg-gold shadow-[0_0_12px_rgba(197,164,109,0.7)] pointer-events-none"
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 2.6 }}
             aria-hidden="true"
-          >
-            <img src="/palette/flower-2.png" alt="" className="w-11 sm:w-14 -mr-3 rotate-[-25deg] drop-shadow-md" />
-            <img src="/palette/flower-1.png" alt="" className="w-[4.5rem] sm:w-24 relative z-10 animate-slow-spin drop-shadow-lg" />
-            <img src="/palette/flower-2.png" alt="" className="w-11 sm:w-14 -ml-3 rotate-[25deg] drop-shadow-md" />
-          </motion.div>
-
-          {/* Blooms at the arch base corners */}
-          <img src="/palette/flower-1.png" alt="" aria-hidden="true" className="absolute -bottom-6 -left-7 w-16 sm:w-20 animate-sway drop-shadow-lg pointer-events-none" />
-          <img src="/palette/flower-2.png" alt="" aria-hidden="true" className="absolute -bottom-5 -right-6 w-14 sm:w-[4.5rem] animate-sway drop-shadow-lg pointer-events-none" style={{ animationDelay: '-3s' }} />
+          />
 
           <div className="relative">
             <motion.p
@@ -279,6 +242,7 @@ export const HeroContent: React.FC = () => {
               </p>
             </motion.div>
           </div>
+        </div>
         </div>
       </motion.div>
 

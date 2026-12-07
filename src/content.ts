@@ -2,8 +2,7 @@
  * Everything the couple sends us lives here.
  * Each text has an English (en) and a Sinhala (si) version.
  *
- * Photos go in /public:
- *   public/story/1.jpg … 3.jpg      – the three Our Story pictures
+ * Photos go in /public (cover, save-the-date, promise and story photos are in public/photos):
  *   public/gallery/1.jpg … 9.jpg    – gallery pictures (add or remove paths below)
  * Until a photo exists, an "S & H" monogram tile is shown in its place.
  */
@@ -26,9 +25,6 @@ export const PARENTS = {
     surname: { en: 'Rajapaksha', si: 'රාජපක්ෂ' },
   },
 };
-
-/* ---------- Our story (photos only) ---------- */
-export const STORY_PHOTOS: string[] = ['/story/1.jpg', '/story/2.jpg', '/story/3.jpg'];
 
 /* ---------- Gallery ---------- */
 export const GALLERY: string[] = [
