@@ -262,7 +262,7 @@ export const RSVPForm: React.FC = () => {
                   </button>
 
                   <a
-                    href="https://www.google.com/calendar/render?action=TEMPLATE&text=Shashika+%26+Hasini+Engagement&dates=20261230T033000Z/20261230T103000Z&details=We+are+excited+to+celebrate+with+you!&location=Amaya+Green,+Weerangula,+Attanagalla&sf=true&output=xml"
+                    href="https://www.google.com/calendar/render?action=TEMPLATE&text=Shashika+%26+Hasini+Engagement&dates=20261230T033000Z/20261230T103000Z&details=We+are+excited+to+celebrate+with+you!&location=Amaya+Green,+Weeragula,+Attanagalla&sf=true&output=xml"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center rounded-full border border-sage/40 bg-ivory/70 py-4 text-ink hover:bg-ivory transition-all"

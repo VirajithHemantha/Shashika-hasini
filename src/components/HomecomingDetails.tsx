@@ -78,7 +78,7 @@ export const HomecomingDetails: React.FC = () => {
           <p className="text-xl md:text-2xl font-serif text-ink">{t.venue}</p>
           <p className="text-[11px] md:text-sm text-ink tracking-[0.25em] uppercase mt-1 mb-5">{t.venueFull}</p>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Amaya+Green+Weerangula+Attanagalla"
+            href="https://www.google.com/maps/search/?api=1&query=Amaya+Green+Weeragula+Attanagalla"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-sky inline-flex items-center gap-2 px-8 py-3 rounded-full"

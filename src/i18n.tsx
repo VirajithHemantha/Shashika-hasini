@@ -16,8 +16,8 @@ const en = {
   startTime: '09:00 AM',
   endTime: '04:00 PM',
   venue: 'Amaya Green',
-  venueShort: 'Weerangula · Attanagalla',
-  venueFull: 'Weerangula, Attanagalla, Gampaha District',
+  venueShort: 'Weeragula · Attanagalla',
+  venueFull: 'Weeragula, Attanagalla, Gampaha District',
   scroll: 'Scroll',
   couplePhotoAlt: 'Shashika and Hasini',
   // countdown
@@ -112,7 +112,7 @@ const en = {
   rsvp: 'RSVP',
   engagementDetails: 'Engagement Details',
   footerDate: 'Wednesday, 30th December 2026 · 9:00 AM – 4:00 PM',
-  footerVenue: 'Amaya Green, Weerangula, Attanagalla',
+  footerVenue: 'Amaya Green, Weeragula, Attanagalla',
   copyright: "© 2026 Shashika & Hasini's Engagement",
 };
 
@@ -129,8 +129,8 @@ const si: Dict = {
   startTime: 'පෙ.ව. 9.00',
   endTime: 'ප.ව. 4.00',
   venue: 'අමායා ග්‍රීන්',
-  venueShort: 'වීරන්ගුල · අත්තනගල්ල',
-  venueFull: 'වීරන්ගුල, අත්තනගල්ල, ගම්පහ දිස්ත්‍රික්කය',
+  venueShort: 'වීරගුල · අත්තනගල්ල',
+  venueFull: 'වීරගුල, අත්තනගල්ල, ගම්පහ දිස්ත්‍රික්කය',
   scroll: 'පහළට',
   couplePhotoAlt: 'ශෂික සහ හසිනි',
   foreverBegins: 'සුභ මොහොත එළඹෙන තුරු',
@@ -216,7 +216,7 @@ const si: Dict = {
   rsvp: 'ප්‍රතිචාරය',
   engagementDetails: 'උත්සවයේ විස්තර',
   footerDate: '2026 දෙසැම්බර් 30 බදාදා · පෙ.ව. 9.00 – ප.ව. 4.00',
-  footerVenue: 'අමායා ග්‍රීන්, වීරන්ගුල, අත්තනගල්ල',
+  footerVenue: 'අමායා ග්‍රීන්, වීරගුල, අත්තනගල්ල',
   copyright: '© 2026 ශෂික සහ හසිනිගේ විවාහ ගිවිස ගැනීම',
 };
 
