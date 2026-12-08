@@ -40,7 +40,7 @@ export const RSVPForm: React.FC = () => {
     setError(null);
     try {
       const searchParams = new URLSearchParams(window.location.search);
-      const inviteType = searchParams.get('invite') || 'both';
+      const inviteType = searchParams.get('invite') || 'engagement';
 
       const status = attending === 'yes' ? 'Accepts' : 'Declines';
       await submitToGoogleSheet('rsvp', {
