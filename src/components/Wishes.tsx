@@ -6,6 +6,7 @@ import { db } from '../firebase';
 import { submitToGoogleSheet } from '../googleSheets';
 import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
 import { useLang } from '../i18n';
+import { getGuestDisplayName } from '../guest';
 
 // The Firestore project may be shared with other invitation sites, so every wish
 // is tagged and only this couple's wishes are shown.
@@ -27,7 +28,7 @@ const formatDate = (d: Date, locale: string) =>
 export const Wishes: React.FC = () => {
   const { t } = useLang();
   const [wishes, setWishes] = useState<Wish[]>([]);
-  const [name, setName] = useState('');
+  const [name, setName] = useState(getGuestDisplayName);
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -80,7 +81,7 @@ export const Wishes: React.FC = () => {
         console.error('Sheet copy failed', err)
       );
       setSent(true);
-      setName('');
+      setName(getGuestDisplayName());
       setMessage('');
       setTimeout(() => setSent(false), 4000);
     } catch (err) {

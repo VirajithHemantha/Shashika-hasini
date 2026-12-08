@@ -1,22 +1,12 @@
 import React, { useState } from 'react';
 import { Check, Link as LinkIcon, FileText, Sparkles } from 'lucide-react';
+import { getDisplayName } from '../guest';
 
 // Same couple as the engagement invitation (see groomName / brideName in i18n.tsx).
 const GROOM_NAME = 'Shashika';
 const BRIDE_NAME = 'Hasini';
 
 const PREFIXES = ['Mr.', 'Mrs.', 'Miss', 'Mr. & Mrs.', 'Family', 'Dear'] as const;
-
-// Name shown on the invitation itself. "Dear" adds nothing here: it is only a greeting style.
-const getDisplayName = (prefix: string, name: string) => {
-  const n = name.trim().replace(/\s+/g, ' ');
-  if (!n) return '';
-  switch (prefix) {
-    case 'Family': return `${n} and Family`;
-    case 'Dear': return n;
-    default: return `${prefix} ${n}`;
-  }
-};
 
 // The message already opens with "Dear", so this never produces "Dear Dear …".
 const getGreeting = (displayName: string) => `Dear ${displayName} ❤️`;

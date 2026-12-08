@@ -4,6 +4,7 @@ import { Calendar, Phone } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Bloom, SkyOrnament } from './SkyDecor';
 import { useLang } from '../i18n';
+import { getGuestDisplayName } from '../guest';
 
 const fieldClass =
   'w-full bg-ivory/80 text-ink border border-gold/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-gold/40 focus:border-sage outline-none transition-all placeholder:text-ink/40';
@@ -17,7 +18,7 @@ const Chevron = () => (
 
 export const RSVPForm: React.FC = () => {
   const { t } = useLang();
-  const [name, setName] = useState('');
+  const [name, setName] = useState(getGuestDisplayName);
   const [attending, setAttending] = useState('');
   const [guestCount, setGuestCount] = useState('1');
   const [message, setMessage] = useState('');
