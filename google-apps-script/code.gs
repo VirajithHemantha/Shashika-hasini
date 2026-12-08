@@ -1,104 +1,94 @@
-const SPREADSHEET_ID = '1IMV3FN0jZZk3CFWPG0H1kYensNHLc_Y4PzqpL67qVdc';
-const SHEET_NAMES = {
-  rsvp: 'RSVP',
-  wishes: 'Wishes',
+/**
+ * Shashika & Hasini Engagement: RSVP + Wishes -> Google Sheets
+ *
+ * Spreadsheet:
+ * https://docs.google.com/spreadsheets/d/1MpI2QCl6a_U4IdZaaMZ0aow1W4ndkU6Q4Po0I7-cBwY/edit
+ *
+ * The "RSVP" and "Wishes" tabs (and their header rows) are created automatically
+ * on the first submission.
+ *
+ * Deploy: Deploy > New deployment > Web app
+ *   Execute as: Me
+ *   Who has access: Anyone
+ * Then paste the /exec URL into src/googleSheets.ts (GOOGLE_SCRIPT_URL).
+ *
+ * The site sends: POST sheet=rsvp|wishes, payload=<JSON>
+ */
+
+const SPREADSHEET_ID = '1MpI2QCl6a_U4IdZaaMZ0aow1W4ndkU6Q4Po0I7-cBwY';
+const TIME_ZONE = 'Asia/Colombo';
+
+const SHEETS = {
+  rsvp: {
+    name: 'RSVP',
+    headers: ['Timestamp', 'Name', 'Status', 'Guests', 'Message', 'Invite Type', 'Submitted At (ISO)'],
+    row: (p) => [p.name, p.status, p.guestCount, p.message, p.inviteType, p.submittedAt],
+  },
+  wishes: {
+    name: 'Wishes',
+    headers: ['Timestamp', 'Name', 'Wish', 'Submitted At (ISO)'],
+    row: (p) => [p.name, p.wish, p.submittedAt],
+  },
 };
 
 function doPost(e) {
+  const lock = LockService.getScriptLock();
   try {
-    const sheetKey = ((e && e.parameter && e.parameter.sheet) || '').toLowerCase();
-    const payloadJson = (e && e.parameter && e.parameter.payload) || '{}';
+    lock.waitLock(10000);
 
-    if (!SHEET_NAMES[sheetKey]) {
-      return jsonResponse({ ok: false, error: 'Invalid sheet name. Use rsvp or wishes.' });
+    const params = (e && e.parameter) || {};
+    const key = String(params.sheet || '').trim().toLowerCase();
+    const config = SHEETS[key];
+    if (!config) {
+      return jsonResponse_({ ok: false, error: 'Invalid sheet. Use rsvp or wishes.' });
     }
 
-    const payload = JSON.parse(payloadJson);
-    const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const sheetName = SHEET_NAMES[sheetKey];
-    
-    // Auto-create the sheet if it doesn't exist
-    const sheet = spreadsheet.getSheetByName(sheetName) || spreadsheet.insertSheet(sheetName);
+    const payload = JSON.parse(params.payload || '{}');
+    const sheet = getSheet_(config);
+    const now = Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm:ss');
+    const values = [now].concat(config.row(payload).map(clean_));
 
-    // Auto-create headers if the sheet is empty
-    ensureHeaders(sheetKey, sheet);
-    
-    // Append the new response row
-    sheet.appendRow(buildRow(sheetKey, payload));
-
-    return jsonResponse({ ok: true, sheet: sheetName });
-  } catch (error) {
-    return jsonResponse({
-      ok: false,
-      error: String(error && error.message ? error.message : error),
-    });
+    sheet.appendRow(values);
+    return jsonResponse_({ ok: true, sheet: config.name });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: String((err && err.message) || err) });
+  } finally {
+    try { lock.releaseLock(); } catch (ignored) {}
   }
 }
 
-function doGet(e) {
-  const action = ((e && e.parameter && e.parameter.action) || '').toLowerCase();
-
-  if (action === 'health') {
-    return jsonResponse({ ok: true, service: 'wedding-forms', timestamp: new Date().toISOString() });
-  }
-
-  return jsonResponse({ ok: true, message: 'Use POST with sheet=rsvp or sheet=wishes and payload=<json>' });
+function doGet() {
+  return jsonResponse_({ ok: true, service: 'shashika-hasini-engagement', time: new Date().toISOString() });
 }
 
-function ensureHeaders(sheetKey, sheet) {
-  // If there are already rows, we don't need to add headers
-  if (sheet.getLastRow() > 0) {
-    return;
-  }
+function getSheet_(config) {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = ss.getSheetByName(config.name) || ss.insertSheet(config.name);
 
-  let numCols = 4;
-  if (sheetKey === 'rsvp') {
-    sheet.appendRow(['Timestamp', 'Name', 'Status', 'Submitted At (ISO)']);
-  } else if (sheetKey === 'wishes') {
-    sheet.appendRow(['Timestamp', 'Name', 'Wish', 'Submitted At (ISO)']);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(config.headers);
+    const header = sheet.getRange(1, 1, 1, config.headers.length);
+    header.setFontWeight('bold').setBackground('#EDE7D6');
+    sheet.setFrozenRows(1);
+    sheet.autoResizeColumns(1, config.headers.length);
   }
-  
-  // Format the header row to make it bold and add a background color
-  const headerRange = sheet.getRange(1, 1, 1, numCols);
-  headerRange.setFontWeight("bold");
-  headerRange.setBackground("#f3f3f3");
-  
-  // Auto-resize columns for better readability
-  sheet.autoResizeColumns(1, numCols);
+  return sheet;
 }
 
-function buildRow(sheetKey, payload) {
-  const now = new Date();
-
-  if (sheetKey === 'rsvp') {
-    return [
-      now,
-      sanitize(payload.name),
-      sanitize(payload.status),
-      sanitize(payload.submittedAt),
-    ];
-  } else if (sheetKey === 'wishes') {
-    return [
-      now,
-      sanitize(payload.name),
-      sanitize(payload.wish),
-      sanitize(payload.submittedAt),
-    ];
-  }
-
-  return [now, JSON.stringify(payload)];
+// Trim, cap length, and stop values starting with = + - @ being run as formulas.
+function clean_(value) {
+  if (value === null || value === undefined) return '';
+  let s = String(value).trim().slice(0, 2000);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return s;
 }
 
-function sanitize(value) {
-  if (value === null || value === undefined) {
-    return '';
-  }
-  return String(value).trim();
+function jsonResponse_(data) {
+  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function jsonResponse(data) {
-  return ContentService
-    .createTextOutput(JSON.stringify(data))
-    .setMimeType(ContentService.MimeType.JSON);
+// Run this once from the editor (select "setup" > Run) to create both tabs and
+// grant the script permission to edit the spreadsheet.
+function setup() {
+  Object.keys(SHEETS).forEach((k) => getSheet_(SHEETS[k]));
 }
-
