@@ -1,63 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Heart, Quote, Send } from 'lucide-react';
-import { addDoc, collection, limit, onSnapshot, query, serverTimestamp, Timestamp, where } from 'firebase/firestore';
-import { db } from '../firebase';
+import { Heart, Send } from 'lucide-react';
 import { submitToGoogleSheet } from '../googleSheets';
 import { Bloom, SkyHeading, SkyOrnament } from './SkyDecor';
 import { useLang } from '../i18n';
 import { getGuestDisplayName } from '../guest';
 
-// The Firestore project may be shared with other invitation sites, so every wish
-// is tagged and only this couple's wishes are shown.
-const COUPLE_ID = 'shashika-hasini-2026';
-
-interface Wish {
-  id: string;
-  name: string;
-  message: string;
-  createdAt: Date;
-}
-
 const fieldClass =
   'w-full bg-ivory/80 text-ink border border-gold/40 rounded-xl px-5 py-4 font-sans focus:ring-2 focus:ring-gold/40 focus:border-sage outline-none transition-all placeholder:text-ink/40';
 
-const formatDate = (d: Date, locale: string) =>
-  d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
-
 export const Wishes: React.FC = () => {
   const { t } = useLang();
-  const [wishes, setWishes] = useState<Wish[]>([]);
   const [name, setName] = useState(getGuestDisplayName);
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showAll, setShowAll] = useState(false);
-
-  // Live wall of wishes (sorted client-side to avoid needing a composite index)
-  useEffect(() => {
-    const q = query(collection(db, 'wishes'), where('couple', '==', COUPLE_ID), limit(200));
-    const unsub = onSnapshot(
-      q,
-      (snap) => {
-        const list = snap.docs.map((d) => {
-          const data = d.data();
-          const ts = data.createdAt as Timestamp | null;
-          return {
-            id: d.id,
-            name: String(data.name ?? ''),
-            message: String(data.message ?? ''),
-            createdAt: ts?.toDate ? ts.toDate() : new Date(),
-          };
-        });
-        list.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-        setWishes(list);
-      },
-      (err) => console.error('Wishes listener failed', err)
-    );
-    return unsub;
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,16 +28,8 @@ export const Wishes: React.FC = () => {
     setIsSubmitting(true);
     setError(null);
     try {
-      await addDoc(collection(db, 'wishes'), {
-        name: n.slice(0, 99),
-        message: m.slice(0, 999),
-        couple: COUPLE_ID,
-        createdAt: serverTimestamp(),
-      });
-      // Keep a copy in the couple's Google Sheet as well (best effort)
-      submitToGoogleSheet('wishes', { name: n, wish: m, submittedAt: new Date().toISOString() }).catch((err) =>
-        console.error('Sheet copy failed', err)
-      );
+      // Wishes are private: they go straight to the couple's Google Sheet.
+      await submitToGoogleSheet('wishes', { name: n, wish: m, submittedAt: new Date().toISOString() });
       setSent(true);
       setName(getGuestDisplayName());
       setMessage('');
@@ -91,8 +41,6 @@ export const Wishes: React.FC = () => {
       setIsSubmitting(false);
     }
   };
-
-  const visible = showAll ? wishes : wishes.slice(0, 6);
 
   return (
     <section
@@ -156,7 +104,7 @@ export const Wishes: React.FC = () => {
 
         {/* Form */}
         <motion.div
-          className="max-w-2xl mx-auto mb-16"
+          className="max-w-2xl mx-auto"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -206,51 +154,6 @@ export const Wishes: React.FC = () => {
           </form>
         </motion.div>
 
-        {/* Wall of wishes */}
-        {wishes.length === 0 ? (
-          <p className="text-center font-serif italic text-ink/70">{t.firstWish}</p>
-        ) : (
-          <>
-            <div className="max-w-5xl mx-auto columns-1 sm:columns-2 lg:columns-3 gap-5 [column-fill:_balance]">
-              <AnimatePresence initial={false}>
-                {visible.map((w, i) => (
-                  <motion.article
-                    key={w.id}
-                    layout
-                    className="break-inside-avoid mb-5 glass-sky rounded-3xl p-6 relative overflow-hidden"
-                    initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.05 }}
-                  >
-                    <Quote className="absolute top-4 right-4 w-8 h-8 text-gold/20" />
-                    <p className="font-serif italic text-ink text-sm md:text-base leading-relaxed whitespace-pre-line break-words">
-                      “{w.message}”
-                    </p>
-                    <div className="mt-5 flex items-center gap-3">
-                      <div className="w-9 h-9 shrink-0 rounded-full btn-sky flex items-center justify-center font-serif text-sm">
-                        {w.name.charAt(0).toUpperCase()}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-ink font-medium text-sm truncate">{w.name}</p>
-                        <p className="text-[10px] text-ink/70 tracking-wider uppercase">{formatDate(w.createdAt, t.dateLocale)}</p>
-                      </div>
-                    </div>
-                  </motion.article>
-                ))}
-              </AnimatePresence>
-            </div>
-            {wishes.length > 6 && (
-              <div className="text-center mt-6">
-                <button
-                  onClick={() => setShowAll((s) => !s)}
-                  className="rounded-full border border-sage/40 bg-ivory/70 px-8 py-3 text-ink text-xs uppercase tracking-[0.25em] hover:bg-ivory transition-all"
-                >
-                  {showAll ? t.showFewer : t.viewAll(wishes.length)}
-                </button>
-              </div>
-            )}
-          </>
-        )}
       </div>
     </section>
   );
